@@ -1,0 +1,86 @@
+# Umbra Light — light plum colorscheme
+# Canonical palette for the light variant. Mirrors palette/umbra.toml key for
+# key, so every port and helper reads one shape regardless of variant.
+#
+# The mirror is by role, not by luminance: bg0 is the void behind everything
+# (the lightest tone here, as it is the darkest one there) and the ramp runs
+# away from the paper through panel, card, selection, to border. Accents are
+# the dark variant's hues held at the same plum family and darkened until they
+# carry text on paper. The bright ANSI tier is the dark variant's normal tier,
+# which is what keeps the two files recognizably one scheme.
+
+[meta]
+name        = "Umbra Light"
+variant     = "light"
+version     = "0.2"
+description = "The light counterpart to Umbra, paper and plum ink"
+
+# ── Backgrounds ──────────────────────────────────────────────────────────────
+[backgrounds]
+bg0 = "#fbf7fc"   # base / void
+bg1 = "#f6f1f7"   # window background
+bg2 = "#efe8f1"   # panel / sidebar
+bg3 = "#e5dae8"   # card / hover
+bg4 = "#d4c3d8"   # selection / active
+bg5 = "#baa4c0"   # border bright
+
+# ── Foregrounds ───────────────────────────────────────────────────────────────
+[foregrounds]
+fg0 = "#241a28"   # primary text
+fg1 = "#47394b"   # secondary text
+fg2 = "#665670"   # muted
+fg3 = "#82718a"   # comment / disabled
+
+# ── Borders ───────────────────────────────────────────────────────────────────
+[borders]
+line      = "#ddd0e0"
+line_soft = "#ece3ee"
+
+# ── Accents ───────────────────────────────────────────────────────────────────
+[accents]
+iris      = "#74408a"   # primary plum — prompts, focus, selected items
+iris_soft = "#8a5c9c"   # hover state of iris, links
+mauve     = "#8e4a88"   # highlight — numbers, constants, pulls
+magenta   = "#9c3f66"   # secondary — operators, keymaps, pizzazz
+
+# ── ANSI 16 ───────────────────────────────────────────────────────────────────
+# Index 0 is ink and 7 is a pale plum, the light-theme convention (a program
+# printing "black" means dark text, whichever variant is loaded). The bright
+# tier is the dark palette's normal tier: airier, deliberately quieter here.
+[ansi]
+black   = "#241a28"
+red     = "#a34a44"
+green   = "#4d7351"
+yellow  = "#856428"
+blue    = "#2e6b8d"
+magenta = "#99416a"
+cyan    = "#2b7370"
+white   = "#cfc2d3"
+
+[ansi.bright]
+black   = "#665670"
+red     = "#b97873"
+green   = "#8daf8e"
+yellow  = "#c1a77b"
+blue    = "#6ca0be"
+magenta = "#b77e9e"
+cyan    = "#7cb0af"
+white   = "#fdfbfe"
+
+# ── Semantic ──────────────────────────────────────────────────────────────────
+[semantic]
+success = "#4d7351"
+warn    = "#856428"
+error   = "#a34a44"
+info    = "#2e6b8d"
+
+# ── Syntax tokens ─────────────────────────────────────────────────────────────
+[syntax]
+keyword  = "#74408a"   # iris       — control flow, if, struct, return
+function = "#8e4a88"   # mauve      — definitions and call sites
+type     = "#2b7370"   # ansi.cyan  — classes, structs, generics
+string   = "#4d7351"   # ansi.green — literals and templates
+number   = "#856428"   # ansi.yellow — ints, floats, hex literals
+operator = "#9c3f66"   # magenta    — + - = == :: punctuation
+property = "#2e6b8d"   # ansi.blue  — struct fields, css props
+comment  = "#82718a"   # fg3        — low-prominence prose
