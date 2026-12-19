@@ -19,6 +19,7 @@
 | lazygit     | inline       | —                           |
 | mako        | inline       | —                           |
 | neovim      | wired        | ports/neovim/               |
+| qutebrowser | inline       | —                           |
 | oxwm        | wired        | ports/oxwm/colors.nix       |
 | starship    | wired        | ports/starship/umbra.toml   |
 | swaylock    | inline       | —                           |

@@ -1057,6 +1057,70 @@ in {
         pkgs.callPackage ../ports/dark-reader { inherit palette; };
     }
 
+    # ── qutebrowser ───────────────────────────────────────────────────────────
+    (lib.mkIf config.programs.qutebrowser.enable {
+      programs.qutebrowser.settings.colors = let
+        b = p.backgrounds; f = p.foregrounds; acc = p.accents; sem = p.semantic;
+        msg = bg: { inherit bg; fg = b.bg0; border = bg; };
+      in {
+        webpage.preferred_color_scheme = "dark";
+        statusbar = {
+          normal      = { bg = b.bg1; fg = f.fg1; };
+          insert      = { bg = b.bg2; fg = p.ansi.green; };
+          passthrough = { bg = b.bg2; fg = p.ansi.blue; };
+          command     = { bg = b.bg1; fg = f.fg0; };
+          private     = { bg = b.bg0; fg = f.fg2; };
+          caret       = { bg = b.bg2; fg = acc.mauve; };
+          progress.bg = acc.iris;
+          url = {
+            fg            = f.fg0;
+            hover.fg      = acc.iris_soft;
+            success.http.fg  = f.fg1;
+            success.https.fg = p.ansi.green;
+            error.fg      = sem.error;
+            warn.fg       = sem.warn;
+          };
+        };
+        tabs = {
+          bar.bg = b.bg0;
+          even   = { bg = b.bg1; fg = f.fg2; };
+          odd    = { bg = b.bg1; fg = f.fg2; };
+          selected = {
+            even = { bg = b.bg4; fg = f.fg0; };
+            odd  = { bg = b.bg4; fg = f.fg0; };
+          };
+          indicator = { start = acc.iris_soft; stop = acc.iris; error = sem.error; };
+        };
+        completion = {
+          fg = f.fg0;
+          even.bg = b.bg1;
+          odd.bg  = b.bg1;
+          category = { bg = b.bg2; fg = acc.iris; border.top = b.bg2; border.bottom = b.bg2; };
+          item.selected = { bg = b.bg4; fg = f.fg0; border.top = b.bg4; border.bottom = b.bg4; match.fg = acc.mauve; };
+          match.fg = acc.mauve;
+          scrollbar = { bg = b.bg1; fg = b.bg5; };
+        };
+        hints = { bg = acc.mauve; fg = b.bg0; match.fg = b.bg4; };
+        keyhint = { bg = b.bg2; fg = f.fg0; suffix.fg = acc.mauve; };
+        messages = {
+          error   = msg sem.error;
+          warning = msg sem.warn;
+          info    = { bg = b.bg2; fg = f.fg0; border = b.bg2; };
+        };
+        prompts = { bg = b.bg2; fg = f.fg0; border = "1px solid ${b.bg4}"; selected.bg = b.bg4; };
+        contextmenu = {
+          menu     = { bg = b.bg2; fg = f.fg0; };
+          selected = { bg = b.bg4; fg = f.fg0; };
+        };
+        downloads = {
+          bar.bg = b.bg0;
+          start  = { bg = p.ansi.blue;  fg = b.bg0; };
+          stop   = { bg = p.ansi.green; fg = b.bg0; };
+          error  = { bg = sem.error;    fg = b.bg0; };
+        };
+      };
+    })
+
     # ── VSCode ────────────────────────────────────────────────────────────────
     (lib.mkIf config.programs.vscode.enable {
       programs.vscode.profiles.default.extensions = [ umbraVscodeExt ];
