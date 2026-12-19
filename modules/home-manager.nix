@@ -829,6 +829,7 @@ in {
     # ── Cursors ───────────────────────────────────────────────────────────────
     (lib.mkIf cfg.cursors.enable {
       home.pointerCursor = {
+        enable = true;
         package = pkgs.callPackage ../ports/cursors {
           inherit palette;
           fillColor = cfg.cursors.fill;
