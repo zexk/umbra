@@ -328,7 +328,6 @@ let
     }
     scrollbar slider:hover  { background-color: @fg3; }
     scrollbar slider:active { background-color: @iris; }
-    scrollbar button        { display: none; }
 
     /* ── Notebook (tabs) ────────────────────────────────────────────────────── */
     notebook > header              { background-color: @bg1; border-bottom: 1px solid @line; padding: 0; }
@@ -426,8 +425,10 @@ let
     menuitem separator           { background-color: @line; min-height: 1px; margin: 4px 0; }
 
     menubar                  { background-color: @bg2; color: @fg1; border-bottom: 1px solid @line; padding: 0; }
-    menubar > menuitem       { padding: 6px 12px; }
-    menubar > menuitem:hover { background-color: @bg4; color: @fg0; }
+    menubar > menuitem,
+    menubar > item           { padding: 6px 12px; }
+    menubar > menuitem:hover,
+    menubar > item:hover     { background-color: @bg4; color: @fg0; }
 
     /* ── Popover — square, no shadow ────────────────────────────────────────── */
     popover {
@@ -503,5 +504,7 @@ pkgs.runCommand "umbra-gtk-theme"
     cp $idx  $theme/index.theme
     cp $gtk3 $theme/gtk-3.0/gtk.css
     ln -s gtk.css $theme/gtk-3.0/gtk-dark.css
-    cp $gtk4 $theme/gtk-4.0/gtk.css
+    # Plain GTK4 apps load this by theme name: full rules plus libadwaita names.
+    cat $gtk3 $gtk4 > $theme/gtk-4.0/gtk.css
+    cp $gtk4 $theme/gtk-4.0/libadwaita.css
   ''

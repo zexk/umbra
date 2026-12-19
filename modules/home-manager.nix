@@ -872,7 +872,10 @@ in {
       };
       xdg.configFile."gtk-4.0/gtk.css".source =
         (pkgs.callPackage ../ports/gtk { inherit palette; })
-        + "/share/themes/Umbra/gtk-4.0/gtk.css";
+        + "/share/themes/Umbra/gtk-4.0/libadwaita.css";
+      # Theme name only: gtk4.theme would also import the full theme into
+      # libadwaita apps through gtk.css.
+      gtk.gtk4.extraConfig.gtk-theme-name = "Umbra";
     })
 
     # ── fzf ───────────────────────────────────────────────────────────────────
