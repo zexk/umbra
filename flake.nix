@@ -61,6 +61,9 @@
       # Vimium-C custom CSS — paste into extension options.
       vimium-c = pkgs.callPackage ./ports/vimium-c { inherit palette; };
 
+      # X11 core cursors recolored, as an Xcursor theme. Colors: .override { fillColor; outlineColor; }.
+      cursors = pkgs.callPackage ./ports/cursors { inherit palette; };
+
       # Dark Reader settings JSON — import via extension popup → Manage Settings.
       dark-reader = pkgs.callPackage ./ports/dark-reader { inherit palette; };
     });

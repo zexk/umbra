@@ -803,7 +803,43 @@ let
 in {
   options.umbra.enable = lib.mkEnableOption "Umbra colorscheme";
 
+  # Opt-in on its own, like catppuccin.cursors: a pointer theme is a bigger
+  # change than recoloring an app that is already installed.
+  options.umbra.cursors = {
+    enable = lib.mkEnableOption "the X11 core cursors recolored in Umbra";
+    size = lib.mkOption {
+      type = lib.types.enum [ 16 32 48 ];
+      default = 16;
+      description = "Cursor size. The glyphs are 16 px pixel art, scaled by whole numbers.";
+    };
+    fill = lib.mkOption {
+      type = lib.types.str;
+      default = p.backgrounds.bg0;
+      description = "Replaces the core font's black.";
+    };
+    outline = lib.mkOption {
+      type = lib.types.str;
+      default = p.foregrounds.fg0;
+      description = "Replaces the core font's white.";
+    };
+  };
+
   config = lib.mkIf cfg.enable (lib.mkMerge [
+
+    # ── Cursors ───────────────────────────────────────────────────────────────
+    (lib.mkIf cfg.cursors.enable {
+      home.pointerCursor = {
+        package = pkgs.callPackage ../ports/cursors {
+          inherit palette;
+          fillColor = cfg.cursors.fill;
+          outlineColor = cfg.cursors.outline;
+        };
+        name = "umbra-cursors";
+        inherit (cfg.cursors) size;
+        x11.enable = true;
+        gtk.enable = true;
+      };
+    })
 
     # ── Xresources — additive, no enable flag to detect ───────────────────────
     { xresources.extraConfig = xresourcesLines; }

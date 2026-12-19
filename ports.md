@@ -4,6 +4,7 @@
 | bat         | wired        | ports/bat/umbra.tmTheme     |
 | btop        | wired        | generated                   |
 | chromium    | wired        | generated                   |
+| cursors     | wired (opt-in) | generated                 |
 | dark-reader | wired        | generated                   |
 | delta       | inline       | —                           |
 | discord     | wired        | generated                   |
