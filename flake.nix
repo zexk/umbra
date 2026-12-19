@@ -55,6 +55,9 @@
       # Vesktop / Vencord .theme.css file.
       discord = pkgs.callPackage ./ports/discord { inherit palette; };
 
+      # Emacs theme file (umbra-theme.el).
+      emacs = pkgs.callPackage ./ports/emacs { inherit palette; };
+
       # btop resource monitor theme.
       btop = pkgs.callPackage ./ports/btop { inherit palette; };
 

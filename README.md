@@ -9,7 +9,7 @@ browsers, and desktop apps.
 | App | Method |
 |---|---|
 | alacritty, bat, fzf, starship, tmux, xresources, neovim, oxwm | static file, generated |
-| btop, chromium, dark-reader, discord, firefox, gtk, telegram, vimium-c, vscode | package derivation |
+| btop, chromium, dark-reader, discord, emacs, firefox, gtk, telegram, vimium-c, vscode | package derivation |
 | delta, foot, ghostty, helix, kitty, lazygit, mako, swaylock, waybar | inline (home-manager module only) |
 
 See `ports.md` for the full wiring table.

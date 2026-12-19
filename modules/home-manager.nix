@@ -878,6 +878,19 @@ in {
       services.dunst.settings = dunstColors;
     })
 
+    # ── Emacs ─────────────────────────────────────────────────────────────────
+    # extraConfig lands in default.el, which Emacs loads after init.el.
+    (lib.mkIf config.programs.emacs.enable {
+      programs.emacs.extraConfig = ''
+        (add-to-list 'custom-theme-load-path "${
+          pkgs.linkFarm "umbra-emacs-theme" {
+            "umbra-theme.el" = pkgs.callPackage ../ports/emacs { inherit palette; };
+          }
+        }")
+        (load-theme 'umbra t)
+      '';
+    })
+
     # ── btop ──────────────────────────────────────────────────────────────────
     (lib.mkIf config.programs.btop.enable {
       xdg.configFile."btop/themes/umbra.theme".source =

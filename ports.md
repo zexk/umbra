@@ -10,6 +10,7 @@
 | discord     | wired        | generated                   |
 | dmenu       | wired (pkg)  | —                           |
 | dunst       | wired        | ports/dunst/dunstrc         |
+| emacs       | wired        | generated                   |
 | firefox     | wired        | generated                   |
 | foot        | inline       | —                           |
 | fzf         | wired        | ports/fzf/colors.sh         |
