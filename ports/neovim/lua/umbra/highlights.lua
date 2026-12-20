@@ -68,6 +68,8 @@ function M.load()
     WarningMsg     = { fg = p.warn },
     ModeMsg        = { fg = p.fg0,       bold = true },
     MoreMsg        = { fg = p.iris },
+    MsgArea        = { fg = p.fg0,       bg = p.bg1 },
+    MsgSeparator   = { fg = p.line,      bg = p.bg1 },
     Question       = { fg = p.iris },
 
     -- Diff
